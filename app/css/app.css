@@ -1,0 +1,96 @@
+/* Additions for the breathwork app. The look comes from styles.css and mobile.css, shared with the pronunciation app. */
+.logo-small { border-radius: 50%; }
+.sub { font-family: var(--font-title); font-size: 1.25rem; margin: 1.2rem 0 .5rem; color: var(--accent); }
+.page-title { color: var(--text); }
+button:focus-visible, input:focus-visible, textarea:focus-visible, .addfile:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+textarea { width: 100%; margin-top: .3rem; padding: .6rem .7rem; background: var(--bg); color: var(--text); border: 1px solid var(--olive); border-radius: 8px; font-size: 1rem; }
+
+/* Round start button */
+.start { display: flex; justify-content: center; padding: 14vh 0 2rem; }
+.start-btn { background: radial-gradient(circle at 50% 35%, #3D4B2B, var(--surface) 70%); box-shadow: 0 0 0 10px rgba(212,175,97,.1), 0 0 60px rgba(212,175,97,.22); }
+.start-btn b { font-family: var(--font-title); font-size: 2.1rem; line-height: 1.1; color: var(--accent); max-width: 80%; }
+
+/* Galleries */
+.gallery.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gallery.works { grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+.gallery.facts { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.gallery.types-row { grid-template-columns: repeat(auto-fit, minmax(96px, 170px)); }
+.tile-card { justify-content: flex-start; }
+.pick-img { width: 72%; max-width: 190px; aspect-ratio: 1; object-fit: contain; margin: .4rem auto .8rem; }
+.gallery.two .tile-card, .type { text-align: center; align-items: center; }
+.type img { width: 84px; }
+.type { padding: .8rem .4rem; }
+.type.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.preview { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto .6rem; }
+.preview .ph { font-family: var(--font-title); font-style: italic; font-weight: 700; }
+.preview .pl { font-family: var(--font-title); font-weight: 700; }
+.preview text { text-anchor: middle; fill: #F3E4BF; }
+.preview .pt { font: 600 23px var(--font-ui); fill: #1d250c; }
+.preview .pb { font: 600 28px var(--font-ui); fill: #E3B95C; }
+
+/* Choices */
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: .6rem; margin: .6rem 0 1rem; }
+.chip { min-height: 56px; border-radius: 12px; border: 1px solid var(--olive); background: var(--surface); color: var(--text); font: 600 1.05rem var(--font-ui); cursor: pointer; touch-action: manipulation; }
+.chip:hover { border-color: var(--accent); }
+.chip.on { background: var(--accent); border-color: var(--accent); color: #1B2413; }
+.chip.add { background: transparent; border-style: dashed; font-size: .9rem; }
+.startbar { display: flex; flex-direction: column; gap: .6rem; margin: 1rem 0; }
+
+.steplist { list-style: none; padding: 0; margin: 1rem 0; counter-reset: s; border: 1px solid var(--olive); border-radius: 14px; background: var(--surface); }
+.steplist li { counter-increment: s; display: flex; align-items: center; gap: .8rem; padding: .7rem 1rem; }
+.steplist li + li { border-top: 1px solid var(--olive); }
+.steplist li::before { content: counter(s); font: 600 .8rem var(--font-ui); color: var(--accent); width: 1rem; }
+.steplist span { flex: 1; }
+.steplist strong { font: 600 .95rem var(--font-ui); }
+
+.time-row { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .6rem 0; }
+.time-row + .time-row { border-top: 1px solid var(--olive); }
+.time-row small { display: block; }
+.stepper { display: flex; align-items: center; gap: .3rem; }
+.stepper .btn { width: 48px; min-height: 48px; padding: 0; font-size: 1.4rem; background: var(--bg); }
+.stepper output { width: 3.6rem; text-align: center; font: 600 1.15rem var(--font-ui); color: var(--accent); }
+
+button.item { width: 100%; color: var(--text); font: inherit; text-align: left; }
+.item strong { font-family: var(--font-title); font-size: 1.25rem; }
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.addfile { display: flex; align-items: center; justify-content: center; position: relative; margin: 0 0 .8rem; }
+.addfile input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.finished { display: flex; flex-direction: column; align-items: center; gap: .8rem; text-align: center; padding-top: 8vh; max-width: 420px; margin: 0 auto; }
+.finished p { margin: 0 0 .6rem; }
+.modal-box .btn.wide { margin-bottom: 1rem; }
+.modal { z-index: 120; }
+
+/* Calendar */
+.day { position: relative; background: rgba(27, 36, 19, .8); }
+.day-single { position: absolute; inset: 0; padding: 26px 6px 4px; margin: 0; }
+.day-count { display: none; }
+@media (max-width: 640px) {
+  .day .day-single::before { content: none; }
+  .day-count { display: inline; }
+}
+
+/* Session */
+#run { justify-content: space-evenly; background: var(--bg) url('../assets/background.jpg') center / cover no-repeat; gap: .4rem; }
+.run-name { font-family: var(--font-title); font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+.run-head .muted { min-height: 1.5em; }
+/* The box leaves room for the lungs at 130% plus the pulse */
+.lungs-box { --box: min(94vw, 50dvh, 520px); width: var(--box); height: var(--box); display: grid; place-items: center; position: relative; }
+#lungs { width: 74%; height: auto; will-change: transform; }
+.halo { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(230,190,95,.55), rgba(212,175,97,.16) 45%, transparent 68%); opacity: .12; }
+.run-logo { width: 76%; position: relative; }
+#lungs { position: relative; }
+.run-label { font-family: var(--font-title); font-size: 2.5rem; font-weight: 700; line-height: 1.05; }
+#run .timer { line-height: 1; }
+.run-foot { display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+#run .fill { transition: none; }
+#run .row .btn { min-width: 116px; }
+@media (max-height: 480px) and (orientation: landscape) {
+  #run { grid-template-columns: auto 1fr; }
+  #run > * { grid-column: 2; }
+  #run > .lungs-box { --box: min(88dvh, 48vw); grid-column: 1; grid-row: 1 / span 4; }
+  .run-label { font-size: 1.9rem; }
+}
+.finishbar { margin: 1.2rem 0; }
+/* Messages show at the top, so they never cover a button */
+.toast { bottom: auto; top: calc(.8rem + env(safe-area-inset-top)); }
+@media (max-width: 640px) { .gallery.types-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; } .type strong { font-size: 1.05rem; } .type img { width: 72px; } }
